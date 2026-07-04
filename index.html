@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Documentação — Estoque Fácil</title>
+<link rel="icon" href="assets/logo_transparent.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="menu-toggle" id="menuToggle">☰</div>
+
+<div class="app">
+
+  <!-- ========== SIDEBAR ========== -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <img src="assets/logo_transparent.png" alt="Estoque Fácil">
+      <div class="logo-text">
+        <div class="logo-name"><span class="white">Estoque</span> <span class="green">Fácil</span></div>
+        <div class="logo-tag">Documentação</div>
+      </div>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-label">Visão Geral</div>
+      <a class="nav-link" data-target="overview"><span class="dot"></span> Sobre o projeto</a>
+      <a class="nav-link" data-target="stack"><span class="dot"></span> Stack tecnológica</a>
+      <a class="nav-link" data-target="screenshots"><span class="dot"></span> Telas do sistema</a>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-label">Engenharia</div>
+      <a class="nav-link" data-target="architecture"><span class="dot"></span> Arquitetura</a>
+      <a class="nav-link" data-target="features"><span class="dot"></span> Funcionalidades</a>
+      <a class="nav-link" data-target="data-model"><span class="dot"></span> Modelo de dados</a>
+      <a class="nav-link" data-target="tests"><span class="dot"></span> Testes automatizados</a>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-label">API REST</div>
+      <a class="nav-link" data-target="api-auth"><span class="dot"></span> Autenticação</a>
+      <a class="nav-link" data-target="api-produtos"><span class="dot"></span> Produtos</a>
+      <a class="nav-link" data-target="api-mov"><span class="dot"></span> Movimentações</a>
+      <a class="nav-link" data-target="api-import"><span class="dot"></span> Dashboard & Importação</a>
+      <a class="nav-link" data-target="api-admin"><span class="dot"></span> Administração</a>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-label">Operação</div>
+      <a class="nav-link" data-target="security"><span class="dot"></span> Segurança</a>
+      <a class="nav-link" data-target="env"><span class="dot"></span> Variáveis de ambiente</a>
+      <a class="nav-link" data-target="local"><span class="dot"></span> Rodando localmente</a>
+      <a class="nav-link" data-target="deploy"><span class="dot"></span> Deploy</a>
+      <a class="nav-link" data-target="roadmap"><span class="dot"></span> Roadmap</a>
+      <a class="nav-link" data-target="license"><span class="dot"></span> Licença</a>
+    </div>
+
+    <div class="sidebar-foot">
+      Desenvolvido por <strong style="color:var(--text-secondary)">Jardel Maciel</strong><br>
+      Documentação gerada a partir do código-fonte
+    </div>
+  </aside>
+
+  <!-- ========== MAIN ========== -->
+  <main class="main">
+
+    <section class="block" id="overview">
+      <div class="page-hero">
+        <img src="assets/logo_transparent.png" alt="logo">
+        <div>
+          <div class="eyebrow">SaaS de gestão de estoque</div>
+        </div>
+      </div>
+      <h1 class="title"><span class="white">Estoque</span> <span class="green">Fácil</span></h1>
+      <p class="subtitle">Plataforma multi-tenant para empresas gerenciarem estoque, notas fiscais e equipes com controle de acesso por perfil — construída com Flask, PostgreSQL e JavaScript puro.</p>
+
+      <div class="badges">
+        <span class="badge"><span class="b-dot" style="background:var(--success)"></span>Status: online</span>
+        <span class="badge">Python 3.10+</span>
+        <span class="badge">Flask 3.x</span>
+        <span class="badge">PostgreSQL 16</span>
+        <span class="badge">Deploy: Render + GitHub Pages</span>
+        <span class="badge">Licença: BUSL-1.1</span>
+      </div>
+
+      <p class="block-desc">
+        O sistema opera em ambiente isolado por empresa (multi-tenant): cada tenant enxerga apenas seus próprios produtos,
+        movimentações e usuários. O acesso é segmentado em quatro perfis — <strong style="color:var(--text-primary)">superadmin</strong>,
+        <strong style="color:var(--text-primary)">admin</strong>, <strong style="color:var(--text-primary)">gerente</strong> e
+        <strong style="color:var(--text-primary)">cliente</strong> — cada um com permissões específicas sobre produtos,
+        movimentações e gestão de equipe.
+      </p>
+
+      <div class="grid cols-3">
+        <div class="card">
+          <h4><span class="icon">🏢</span> Multi-tenant</h4>
+          <p>Isolamento de dados por empresa em todas as tabelas e queries de escrita.</p>
+        </div>
+        <div class="card">
+          <h4><span class="icon">🔐</span> JWT + refresh</h4>
+          <p>Sessões autenticadas com renovação automática de token, sem exigir novo login.</p>
+        </div>
+        <div class="card">
+          <h4><span class="icon">📄</span> NF-e nativa</h4>
+          <p>Importação automática de Notas Fiscais Eletrônicas via XML no padrão SEFAZ.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="stack">
+      <h2><span class="num">01</span> Stack tecnológica</h2>
+      <p class="block-desc">Tecnologias efetivamente usadas no código-fonte do backend e do frontend.</p>
+      <div class="grid cols-2">
+        <div class="card">
+          <h4>🐍 Backend</h4>
+          <p>Python · Flask · PostgreSQL (psycopg2) · PyJWT · bcrypt · Flask-Limiter (Redis) · Gunicorn</p>
+        </div>
+        <div class="card">
+          <h4>🖥️ Frontend</h4>
+          <p>HTML5 · CSS3 (design system próprio) · JavaScript vanilla · Chart.js · jsPDF</p>
+        </div>
+        <div class="card">
+          <h4>📥 Importação</h4>
+          <p>lxml para XML de NF-e (padrão SEFAZ) · openpyxl para planilhas Excel com detecção automática de colunas</p>
+        </div>
+        <div class="card">
+          <h4>📊 Relatórios</h4>
+          <p>ReportLab e Matplotlib para geração de relatórios em PDF com gráficos e identidade visual</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="screenshots">
+      <h2><span class="num">02</span> Telas do sistema</h2>
+      <p class="block-desc">Capturas reais das principais telas da aplicação.</p>
+      <div class="shots">
+        <div class="shot"><img src="assets/screenshot-dashboard.png" alt="Dashboard"><div class="cap">Dashboard — totais, alertas e movimentações recentes</div></div>
+        <div class="shot"><img src="assets/screenshot-produtos.png" alt="Produtos"><div class="cap">Gestão de produtos — CRUD com busca e filtros</div></div>
+        <div class="shot"><img src="assets/screenshot-xml.png" alt="Importação XML"><div class="cap">Importação automática de NF-e via XML</div></div>
+        <div class="shot"><img src="assets/screenshot-relatorio.png" alt="Relatório"><div class="cap">Relatório em PDF com gráficos</div></div>
+      </div>
+    </section>
+
+    <section class="block" id="architecture">
+      <h2><span class="num">03</span> Arquitetura</h2>
+      <p class="block-desc">O projeto é dividido em dois repositórios: frontend público (GitHub Pages) e backend privado (Render).</p>
+      <div class="tree">
+<span class="comment"># Repositório público — frontend</span><br>
+<span class="folder">Controle-De-Estoque/</span><br>
+└── <span class="folder">docs/</span> <span class="comment">← publicado via GitHub Pages</span><br>
+&nbsp;&nbsp;&nbsp;├── <span class="file">index.html</span> <span class="comment">← login</span><br>
+&nbsp;&nbsp;&nbsp;├── <span class="file">dashboard.html</span> · <span class="file">produtos.html</span> · <span class="file">movimentacoes.html</span><br>
+&nbsp;&nbsp;&nbsp;├── <span class="file">historico.html</span> · <span class="file">admin.html</span> · <span class="file">gerente.html</span> · <span class="file">logs.html</span><br>
+&nbsp;&nbsp;&nbsp;├── <span class="folder">css/</span> design-system.css · mobile.css · toast.css<br>
+&nbsp;&nbsp;&nbsp;└── <span class="folder">js/</span> api.js (renovação automática de token) · login.js · dashboard.js ·<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;script.js · historico.js · barcode-scanner.js · toast.js<br>
+<br>
+<span class="comment"># Repositório privado — backend</span><br>
+<span class="folder">controle-estoque-backend/</span><br>
+└── <span class="folder">backend/</span><br>
+&nbsp;&nbsp;&nbsp;├── <span class="file">app.py</span> <span class="comment">← entry point Flask</span><br>
+&nbsp;&nbsp;&nbsp;├── <span class="folder">database/</span> database.py <span class="comment">(pool de conexões + criação de tabelas)</span><br>
+&nbsp;&nbsp;&nbsp;├── <span class="folder">models/</span> produto · movimentacao · nota_fiscal · item_nota · fornecedor · tenant · usuario<br>
+&nbsp;&nbsp;&nbsp;├── <span class="folder">routes/</span> auth · produtos · movimentacoes · dashboard · xml_importador ·<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;excel_importador · catalogo_importador · admin · gerente · log<br>
+&nbsp;&nbsp;&nbsp;├── <span class="folder">services/</span> xml_service.py<br>
+&nbsp;&nbsp;&nbsp;├── <span class="folder">utils/</span> auth · auth_middleware · jwt · xml_parser<br>
+&nbsp;&nbsp;&nbsp;└── <span class="folder">tests/</span> test_controle_estoque.py <span class="comment">(28 testes, banco mockado)</span>
+      </div>
+    </section>
+
+    <section class="block" id="features">
+      <h2><span class="num">04</span> Funcionalidades</h2>
+      <div class="grid cols-2">
+        <div class="card"><h4>🔐 Autenticação JWT</h4><p>Login com token de acesso + refresh token de longa duração e renovação automática pelo frontend.</p></div>
+        <div class="card"><h4>🏢 Multi-tenant</h4><p>Cada empresa acessa exclusivamente seus próprios dados, isolados por <code>tenant_id</code>.</p></div>
+        <div class="card"><h4>👥 Controle de acesso</h4><p>Quatro perfis: <code>superadmin</code>, <code>admin</code>, <code>gerente</code> e <code>cliente</code>, cada um com permissões específicas.</p></div>
+        <div class="card"><h4>📊 Dashboard</h4><p>Totais, alertas de baixo estoque e movimentações recentes em tempo real.</p></div>
+        <div class="card"><h4>📦 Gestão de produtos</h4><p>Cadastro, edição, remoção, busca e filtros sobre o catálogo do tenant.</p></div>
+        <div class="card"><h4>🔄 Movimentações com aprovação</h4><p>Entradas e saídas de estoque podem exigir aprovação de um gerente antes de serem efetivadas.</p></div>
+        <div class="card"><h4>📄 Importação de NF-e</h4><p>Leitura automática de arquivos XML no padrão SEFAZ para dar entrada em produtos.</p></div>
+        <div class="card"><h4>📊 Importação via Excel</h4><p>Suporte a múltiplas abas com detecção automática de cabeçalhos e colunas.</p></div>
+        <div class="card"><h4>🧾 Relatórios em PDF</h4><p>Geração de relatórios com gráficos e identidade visual personalizada.</p></div>
+        <div class="card"><h4>⚙️ Painel administrativo</h4><p>Gestão completa de tenants e usuários, exclusiva do perfil superadmin.</p></div>
+        <div class="card"><h4>🧭 Auditoria (logs)</h4><p>Registro de ações sensíveis com nível de severidade, IP e resumo consultável pelo superadmin.</p></div>
+        <div class="card"><h4>🔑 Reset de senha seguro</h4><p>Fluxo de recuperação com proteção contra enumeração de e-mails cadastrados.</p></div>
+      </div>
+    </section>
+
+    <section class="block" id="data-model">
+      <h2><span class="num">05</span> Modelo de dados</h2>
+      <p class="block-desc">Principais tabelas do PostgreSQL, criadas de forma idempotente na inicialização da aplicação.</p>
+      <div class="schema">
+        <div class="schema-table">
+          <div class="st-head">tenants <span class="pk">PK id</span></div>
+          <div class="st-body">
+            <div class="field"><span class="fname">nome</span><span class="ftype">text</span></div>
+            <div class="field"><span class="fname">codigo</span><span class="ftype">text · unique</span></div>
+            <div class="field"><span class="fname">ativo</span><span class="ftype">int</span></div>
+            <div class="field"><span class="fname">criado_em</span><span class="ftype">timestamp</span></div>
+          </div>
+        </div>
+        <div class="schema-table">
+          <div class="st-head">users <span class="pk">PK id</span></div>
+          <div class="st-body">
+            <div class="field"><span class="fname">nome / email</span><span class="ftype">text</span></div>
+            <div class="field"><span class="fname">senha</span><span class="ftype">text (bcrypt)</span></div>
+            <div class="field"><span class="fname">role</span><span class="ftype">text</span></div>
+            <div class="field"><span class="fname">tenant_id</span><span class="ftype">FK tenants</span></div>
+            <div class="field"><span class="fname">ativo</span><span class="ftype">int</span></div>
+          </div>
+        </div>
+        <div class="schema-table">
+          <div class="st-head">produtos <span class="pk">PK id</span></div>
+          <div class="st-body">
+            <div class="field"><span class="fname">tenant_id</span><span class="ftype">FK tenants</span></div>
+            <div class="field"><span class="fname">produto</span><span class="ftype">text</span></div>
+            <div class="field"><span class="fname">quantidade / valor</span><span class="ftype">float</span></div>
+            <div class="field"><span class="fname">fornecedor / cnpj</span><span class="ftype">text</span></div>
+            <div class="field"><span class="fname">chave_nfe</span><span class="ftype">text</span></div>
+          </div>
+        </div>
+        <div class="schema-table">
+          <div class="st-head">movimentacoes <span class="pk">PK id</span></div>
+          <div class="st-body">
+            <div class="field"><span class="fname">tenant_id</span><span class="ftype">FK tenants</span></div>
+            <div class="field"><span class="fname">produto / tipo</span><span class="ftype">text</span></div>
+            <div class="field"><span class="fname">quantidade</span><span class="ftype">float</span></div>
+            <div class="field"><span class="fname">status</span><span class="ftype">text (padrão: aprovado)</span></div>
+            <div class="field"><span class="fname">aprovado_por</span><span class="ftype">text</span></div>
+          </div>
+        </div>
+        <div class="schema-table">
+          <div class="st-head">notas_fiscais <span class="pk">PK id</span></div>
+          <div class="st-body">
+            <div class="field"><span class="fname">tenant_id</span><span class="ftype">FK tenants</span></div>
+            <div class="field"><span class="fname">chave_nfe</span><span class="ftype">text · unique</span></div>
+            <div class="field"><span class="fname">fornecedor / cnpj</span><span class="ftype">text</span></div>
+            <div class="field"><span class="fname">valor_total</span><span class="ftype">float</span></div>
+            <div class="field"><span class="fname">xml_original</span><span class="ftype">text</span></div>
+          </div>
+        </div>
+        <div class="schema-table">
+          <div class="st-head">audit_logs <span class="pk">PK id</span></div>
+          <div class="st-body">
+            <div class="field"><span class="fname">tenant_id</span><span class="ftype">FK tenants</span></div>
+            <div class="field"><span class="fname">usuario_id / nome</span><span class="ftype">int / text</span></div>
+            <div class="field"><span class="fname">acao / detalhe</span><span class="ftype">text</span></div>
+            <div class="field"><span class="fname">nivel</span><span class="ftype">text (padrão: info)</span></div>
+            <div class="field"><span class="fname">ip</span><span class="ftype">text</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="tests">
+      <h2><span class="num">06</span> Testes automatizados</h2>
+      <p class="block-desc">Suíte de testes com banco de dados mockado, cobrindo autenticação, produtos e movimentações.</p>
+      <div class="card" style="max-width:420px">
+        <h4>🧪 test_controle_estoque.py</h4>
+        <p><strong style="color:var(--text-primary)">28 testes</strong> executados via <code>pytest</code>, com mocks de conexão e cursor para isolar a lógica de negócio do banco real.</p>
+      </div>
+    </section>
+
+    <!-- ========== API ========== -->
+    <section class="block" id="api-auth">
+      <h2><span class="num">07</span> API REST</h2>
+      <p class="block-desc">
+        Todas as rotas, exceto <code>/login</code>, <code>/health</code> e as de reset de senha, exigem o header
+        <code style="color:var(--green-light)">Authorization: Bearer &lt;token&gt;</code>. Extraído diretamente dos arquivos de rota do backend.
+      </p>
+
+      <div class="api-group-title">🔑 Autenticação <span class="tag">auth_routes.py</span></div>
+      <table class="api">
+        <thead><tr><th>Método</th><th>Rota</th><th>Descrição</th></tr></thead>
+        <tbody>
+          <tr><td><span class="method post">POST</span></td><td class="route-path">/login</td><td>Autentica e retorna <code>token</code> + <code>refresh_token</code></td></tr>
+          <tr><td><span class="method post">POST</span></td><td class="route-path">/auth/refresh</td><td>Renova o token de acesso a partir do refresh token</td></tr>
+          <tr><td><span class="method post">POST</span></td><td class="route-path">/auth/solicitar-reset</td><td>Solicita redefinição de senha (resposta neutra, sem confirmar se o e-mail existe)</td></tr>
+          <tr><td><span class="method post">POST</span></td><td class="route-path">/auth/redefinir-senha</td><td>Efetiva a nova senha a partir do token de reset</td></tr>
+          <tr><td><span class="method post">POST</span></td><td class="route-path">/auth/verificar-email</td><td>Verifica um e-mail de convite / ativação de conta</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="block" id="api-produtos">
+      <div class="api-group-title">📦 Produtos <span class="tag">produtos_routes.py</span></div>
+      <table class="api">
+        <thead><tr><th>Método</th><th>Rota</th><th>Descrição</th></tr></thead>
+        <tbody>
+          <tr><td><span class="method get">GET</span></td><td class="route-path">/produtos</td><td>Lista os produtos do tenant autenticado</td></tr>
+          <tr><td><span class="method post">POST</span></td><td class="route-path">/produtos</td><td>Cadastra um novo produto (ou soma quantidade se já existir)</td></tr>
+          <tr><td><span class="method delete">DELETE</span></td><td class="route-path">/produtos/&lt;id&gt;</td><td>Remove um produto do tenant</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="block" id="api-mov">
+      <div class="api-group-title">🔄 Movimentações <span class="tag">movimentacoes_routes.py</span></div>
+      <table class="api">
+        <thead><tr><th>Método</th><th>Rota</th><th>Descrição</th></tr></thead>
+        <tbody>
+          <tr><td><span class="method get">GET</span></td><td class="route-path">/movimentacoes</td><td>Histórico de movimentações do tenant</td></tr>
+          <tr><td><span class="method post">POST</span></td><td class="route-path">/movimentacoes</td><td>Registra entrada ou saída de estoque</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="block" id="api-import">
+      <div class="api-group-title">📊 Dashboard & Importação <span class="tag">dashboard / xml / excel / catalogo</span></div>
+      <table class="api">
+        <thead><tr><th>Método</th><th>Rota</th><th>Descrição</th></tr></thead>
+        <tbody>
+          <tr><td><span class="method get">GET</span></td><td class="route-path">/dashboard</td><td>Totais, alertas de baixo estoque e últimas movimentações</td></tr>
+          <tr><td><span class="method post">POST</span></td><td class="route-path">/xml/importar</td><td>Importa uma NF-e em XML (padrão SEFAZ)</td></tr>
+          <tr><td><span class="method post">POST</span></td><td class="route-path">/excel/preview</td><td>Pré-visualiza uma planilha antes da importação, detectando cabeçalhos</td></tr>
+          <tr><td><span class="method post">POST</span></td><td class="route-path">/excel/importar</td><td>Importa produtos a partir de uma planilha Excel</td></tr>
+          <tr><td><span class="method post">POST</span></td><td class="route-path">/importar</td><td>Importa um catálogo customizado de produtos</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="block" id="api-admin">
+      <div class="api-group-title">⚙️ Administração <span class="tag">admin_routes.py · gerente_routes.py · log_routes.py</span></div>
+      <table class="api">
+        <thead><tr><th>Método</th><th>Rota</th><th>Descrição</th><th>Perfil</th></tr></thead>
+        <tbody>
+          <tr><td><span class="method get">GET</span></td><td class="route-path">/admin/usuarios</td><td>Lista todos os usuários de todos os tenants</td><td><span class="role-tag">superadmin</span></td></tr>
+          <tr><td><span class="method post">POST</span></td><td class="route-path">/admin/usuarios</td><td>Cria usuário em qualquer tenant</td><td><span class="role-tag">superadmin</span></td></tr>
+          <tr><td><span class="method patch">PATCH</span></td><td class="route-path">/admin/usuarios/&lt;id&gt;/toggle</td><td>Ativa ou desativa um usuário</td><td><span class="role-tag">superadmin</span></td></tr>
+          <tr><td><span class="method patch">PATCH</span></td><td class="route-path">/admin/usuarios/&lt;id&gt;/senha</td><td>Reseta a senha de um usuário</td><td><span class="role-tag">superadmin</span></td></tr>
+          <tr><td><span class="method delete">DELETE</span></td><td class="route-path">/admin/usuarios/&lt;id&gt;</td><td>Remove um usuário</td><td><span class="role-tag">superadmin</span></td></tr>
+          <tr><td><span class="method get">GET</span></td><td class="route-path">/admin/tenants</td><td>Lista todas as empresas cadastradas</td><td><span class="role-tag">superadmin</span></td></tr>
+          <tr><td><span class="method get">GET</span></td><td class="route-path">/gerente/dashboard</td><td>Dashboard resumido da equipe</td><td><span class="role-tag">gerente, admin</span></td></tr>
+          <tr><td><span class="method get">GET</span></td><td class="route-path">/gerente/usuarios</td><td>Lista usuários do próprio tenant</td><td><span class="role-tag">gerente, admin</span></td></tr>
+          <tr><td><span class="method post">POST</span></td><td class="route-path">/gerente/usuarios</td><td>Cria usuário dentro do tenant</td><td><span class="role-tag">gerente, admin</span></td></tr>
+          <tr><td><span class="method patch">PATCH</span></td><td class="route-path">/gerente/usuarios/&lt;id&gt;/toggle</td><td>Ativa ou desativa um usuário do tenant</td><td><span class="role-tag">gerente, admin</span></td></tr>
+          <tr><td><span class="method get">GET</span></td><td class="route-path">/gerente/pendentes</td><td>Lista movimentações aguardando aprovação</td><td><span class="role-tag">gerente, admin</span></td></tr>
+          <tr><td><span class="method patch">PATCH</span></td><td class="route-path">/gerente/aprovar/&lt;id&gt;</td><td>Aprova uma movimentação pendente</td><td><span class="role-tag">gerente, admin</span></td></tr>
+          <tr><td><span class="method patch">PATCH</span></td><td class="route-path">/gerente/reprovar/&lt;id&gt;</td><td>Reprova uma movimentação pendente</td><td><span class="role-tag">gerente, admin</span></td></tr>
+          <tr><td><span class="method get">GET</span></td><td class="route-path">/gerente/historico-aprovacoes</td><td>Histórico de aprovações e reprovações</td><td><span class="role-tag">gerente, admin</span></td></tr>
+          <tr><td><span class="method get">GET</span></td><td class="route-path">/logs</td><td>Lista logs de auditoria com filtros</td><td><span class="role-tag">superadmin</span></td></tr>
+          <tr><td><span class="method get">GET</span></td><td class="route-path">/logs/resumo</td><td>Resumo estatístico dos logs</td><td><span class="role-tag">superadmin</span></td></tr>
+          <tr><td><span class="method delete">DELETE</span></td><td class="route-path">/logs/limpar</td><td>Limpa o histórico de logs</td><td><span class="role-tag">superadmin</span></td></tr>
+          <tr><td><span class="method get">GET</span></td><td class="route-path">/health</td><td>Health check da API</td><td><span class="role-tag">público</span></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="block" id="security">
+      <h2><span class="num">08</span> Segurança</h2>
+      <p class="block-desc">Práticas atualmente implementadas no backend.</p>
+      <div class="sec-list">
+        <div class="sec-item ok"><span class="chip">✓</span><p><strong>Senhas com bcrypt</strong> — hash com salt, nunca armazenadas em texto plano.</p></div>
+        <div class="sec-item ok"><span class="chip">✓</span><p><strong>JWT com expiração curta</strong> + refresh token de longa duração para renovação de sessão.</p></div>
+        <div class="sec-item ok"><span class="chip">✓</span><p><strong>Isolamento multi-tenant</strong> — todas as queries de escrita filtram por <code>tenant_id</code>.</p></div>
+        <div class="sec-item ok"><span class="chip">✓</span><p><strong>Rate limiting</strong> no endpoint de login via Flask-Limiter, mitigando força bruta.</p></div>
+        <div class="sec-item ok"><span class="chip">✓</span><p><strong>Reset de senha anti-enumeração</strong> — resposta idêntica independentemente de o e-mail existir.</p></div>
+        <div class="sec-item ok"><span class="chip">✓</span><p><strong>Auditoria</strong> de ações sensíveis com nível de severidade e IP de origem.</p></div>
+        <div class="sec-item ok"><span class="chip">✓</span><p><strong>Variáveis sensíveis fora do versionamento</strong> — <code>.env</code> listado no <code>.gitignore</code> e ausente do histórico do repositório.</p></div>
+        <div class="sec-item ok"><span class="chip">✓</span><p><strong>CORS restrito</strong> às origens autorizadas via <code>ALLOWED_ORIGINS</code>.</p></div>
+      </div>
+    </section>
+
+    <section class="block" id="env">
+      <h2><span class="num">09</span> Variáveis de ambiente</h2>
+      <p class="block-desc">Copie <code>env.example</code> para <code>.env</code> e preencha antes de rodar o backend.</p>
+      <pre class="code"><span class="c"># Banco de dados</span>
+DATABASE_URL=postgresql://usuario:senha@host:5432/nome_banco
+
+<span class="c"># JWT — gere com: python -c "import secrets; print(secrets.token_hex(32))"</span>
+JWT_SECRET_KEY=<span class="s">chave-aleatoria-de-64-caracteres</span>
+
+<span class="c"># Superadmin (criado automaticamente na primeira execução)</span>
+SUPERADMIN_EMAIL=<span class="s">seu@email.com</span>
+SUPERADMIN_SENHA=<span class="s">senha-forte</span>
+SUPERADMIN_NOME=<span class="s">SeuNome</span>
+
+<span class="c"># CORS — domínios permitidos pelo frontend</span>
+ALLOWED_ORIGINS=<span class="s">https://jardel-maciel.github.io</span>
+
+<span class="c"># Flask</span>
+FLASK_DEBUG=<span class="k">false</span>
+PORT=5000</pre>
+    </section>
+
+    <section class="block" id="local">
+      <h2><span class="num">10</span> Rodando localmente</h2>
+      <h3 class="sub">Backend</h3>
+      <pre class="code">git clone https://github.com/Jardel-Maciel/controle-estoque-backend.git
+cd controle-estoque-backend/backend
+
+python -m venv venv
+source venv/bin/activate       <span class="c"># Windows: venv\Scripts\activate</span>
+
+pip install -r requirements.txt
+
+cp env.example .env            <span class="c"># preencha as variáveis</span>
+python app.py</pre>
+      <p class="block-desc" style="margin-top:10px">A API fica disponível em <code>http://localhost:5000</code>.</p>
+
+      <h3 class="sub">Frontend</h3>
+      <pre class="code">git clone https://github.com/Jardel-Maciel/Controle-De-Estoque.git</pre>
+      <p class="block-desc" style="margin-top:10px">Abra <code>docs/index.html</code> com o Live Server do VS Code.</p>
+    </section>
+
+    <section class="block" id="deploy">
+      <h2><span class="num">11</span> Deploy</h2>
+      <div class="grid cols-2">
+        <div class="card">
+          <h4>☁️ Backend — Render</h4>
+          <p>Repositório privado conectado ao Render, variáveis configuradas no painel; o Gunicorn é detectado automaticamente via <code>requirements.txt</code>.</p>
+        </div>
+        <div class="card">
+          <h4>📄 Frontend — GitHub Pages</h4>
+          <p>A pasta <code>docs/</code> do repositório público é publicada automaticamente pelo GitHub Pages.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="roadmap">
+      <h2><span class="num">12</span> Roadmap</h2>
+      <div class="roadmap">
+        <div class="rm-item"><span class="box"></span> Notificações automáticas de baixo estoque por e-mail</div>
+        <div class="rm-item"><span class="box"></span> App mobile (React Native)</div>
+        <div class="rm-item"><span class="box"></span> Cadastro self-service de novas empresas</div>
+        <div class="rm-item"><span class="box"></span> Emissão de NF-e diretamente pelo sistema</div>
+        <div class="rm-item"><span class="box"></span> Integração com sistemas de ERP</div>
+        <div class="rm-item"><span class="box"></span> Backup automático do banco de dados</div>
+        <div class="rm-item"><span class="box"></span> API pública com autenticação por API Key</div>
+        <div class="rm-item"><span class="box"></span> Dashboard financeiro com controle de custos</div>
+      </div>
+    </section>
+
+    <section class="block" id="license">
+      <h2><span class="num">13</span> Licença</h2>
+      <p class="block-desc">
+        Este projeto está licenciado sob a <strong style="color:var(--text-primary)">Business Source License 1.1</strong>.
+        Uso comercial sem autorização prévia do autor é proibido. Para licenciamento comercial, contato:
+        <code style="color:var(--green-light)">jardel.maciel22@gmail.com</code>.
+      </p>
+    </section>
+
+    <div class="page-footer">
+      <span>Estoque Fácil — documentação técnica</span>
+      <span>Desenvolvido por Jardel Maciel</span>
+    </div>
+
+  </main>
+</div>
+
+<script>
+  const links = document.querySelectorAll('.nav-link');
+  const sections = document.querySelectorAll('section.block');
+  links.forEach(link => {
+    link.addEventListener('click', () => {
+      const target = document.getElementById(link.dataset.target);
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      document.getElementById('sidebar').classList.remove('open');
+    });
+  });
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        links.forEach(l => l.classList.remove('active'));
+        const active = document.querySelector(`.nav-link[data-target="${entry.target.id}"]`);
+        if (active) active.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-15% 0px -75% 0px' });
+  sections.forEach(s => observer.observe(s));
+
+  document.getElementById('menuToggle').addEventListener('click', () => {
+    document.getElementById('sidebar').classList.toggle('open');
+  });
+</script>
+
+</body>
+</html>
